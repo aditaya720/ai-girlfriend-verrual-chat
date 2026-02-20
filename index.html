@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI GirlFriends - Become a Tester</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            flex-direction: column;
+        }
+        .container {
+            background: white;
+            max-width: 400px;
+            width: 100%;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 { color: #2c3e50; font-size: 24px; margin-bottom: 10px; }
+        p { color: #7f8c8d; margin-bottom: 30px; font-size: 15px; line-height: 1.6; }
+        
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: #ddd;
+            border-radius: 18px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .step-box {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ccc;
+        }
+        .step-title { font-weight: bold; color: #333; margin-bottom: 5px; display: block; }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 10px;
+            box-sizing: border-box;
+            transition: transform 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+
+        .btn-group {
+            background-color: #4285F4;
+            color: white;
+            border-left: 4px solid #3367d6;
+        }
+
+        .btn-play {
+            background-color: #00865F;
+            color: white;
+            opacity: 0.5;
+            pointer-events: none;
+            border-left: 4px solid #006044;
+        }
+
+        .active {
+            opacity: 1;
+            pointer-events: auto;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 134, 95, 0.3);
+        }
+
+        /* 🔥 ERROR WARNING BOX STYLE */
+        #browser-warning {
+            display: none; /* Default hidden */
+            background-color: #ffebee;
+            border: 1px solid #ef9a9a;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 400px;
+            text-align: left;
+            box-sizing: border-box;
+        }
+        .chrome-btn {
+            background-color: #d32f2f;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="browser-warning">
+        <strong>⚠️ Browser Issue Detected</strong><br>
+        <small>आप इस लिंक को Facebook/WhatsApp के अंदर देख रहे हैं। Google Login काम नहीं करेगा।</small>
+        
+        <a href="#" onclick="forceOpenChrome()" class="chrome-btn">
+            Open in Chrome Browser 🌐
+        </a>
+    </div>
+
+    <div class="container">
+        <div class="icon-box">📱</div>
+        <h1>AI GirlFriends -A Vertual Chat</h1>
+        <p>हमारे टेस्टर प्रोग्राम में आपका स्वागत है। ऐप डाउनलोड करने के लिए नीचे दिए गए 2 स्टेप्स फॉलो करें।</p>
+
+        <div class="step-box" style="border-color: #4285F4;">
+            <span class="step-title">Step 1: Join Group</span>
+            <small>सबसे पहले ग्रुप जॉइन करें ताकि Play Store आपको पहचान सके।</small>
+            
+            <a href="https://groups.google.com/g/stanger-call-app-tester" target="_blank" class="btn btn-group" onclick="unlockStep2()">
+                Join Tester Group
+            </a>
+            
+            <p style="font-size: 11px; color: #666; margin-top: 5px;">
+                * अगर लॉगिन पासवर्ड मांगे, तो ऊपर दिए लाल बटन "Open in Chrome" पर क्लिक करें।
+            </p>
+        </div>
+
+        <div class="step-box" style="border-color: #00865F;">
+            <span class="step-title">Step 2: Download App</span>
+            <small>ग्रुप जॉइन करने के बाद ही यह बटन काम करेगा।</small>
+            
+            <a href="https://play.google.com/apps/testing/com.aigirlfriend.virtualchat" target="_blank" class="btn btn-play" id="playButton">
+                Download from Play Store
+            </a>
+        </div>
+
+        <p style="font-size: 12px; margin-top: 20px;">
+            Note: ग्रुप जॉइन करने के बाद कभी-कभी Play Store को अपडेट होने में 1-2 मिनट लग सकते हैं।
+        </p>
+    </div>
+
+    <script>
+        // --- 1. DETECT IN-APP BROWSER (FB/Insta/WhatsApp) ---
+        var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        var isInApp = /FBAN|FBAV|Instagram|WhatsApp/.test(userAgent);
+        var isAndroid = /android/i.test(userAgent);
+
+        if (isInApp && isAndroid) {
+            // Warning Box dikhao
+            document.getElementById("browser-warning").style.display = "block";
+            
+            // Try Auto Redirect to Chrome (Intent Scheme)
+            var currentUrl = window.location.href.replace("https://", "").replace("http://", "");
+            var intentUrl = "intent://" + currentUrl + "#Intent;scheme=https;package=com.android.chrome;end";
+            
+            // 1 second ke baad redirect try karo
+            setTimeout(function() {
+               window.location.href = intentUrl;
+            }, 1000);
+        }
+
+        // --- 2. FORCE OPEN FUNCTION ---
+        function forceOpenChrome() {
+            var currentUrl = window.location.href.replace("https://", "").replace("http://", "");
+            // Android Chrome Intent
+            window.location.href = "intent://" + currentUrl + "#Intent;scheme=https;package=com.android.chrome;end";
+        }
+
+        // --- 3. UNLOCK STEP 2 ---
+        function unlockStep2() {
+            setTimeout(function() {
+                var btn = document.getElementById("playButton");
+                btn.classList.add("active");
+                btn.innerText = "Download Now 🚀";
+                alert("अब आप Step 2 वाला बटन दबाकर ऐप डाउनलोड कर सकते हैं!");
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
